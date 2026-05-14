@@ -23,7 +23,7 @@
           @change="store.setOrdenPor($event.target.value)"
           class="orden-select"
         >
-          <option value="viralScore">🔥 Más viral</option>
+          <option value="viral_score">🔥 Más viral</option>
           <option value="precio-asc">💰 Precio: menor a mayor</option>
           <option value="precio-desc">💰 Precio: mayor a menor</option>
           <option value="nombre">🔤 A-Z</option>

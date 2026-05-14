@@ -78,7 +78,7 @@ const store = useProductosStore()
 
 const trending = computed(() =>
   [...store.productosActivos]
-    .sort((a, b) => b.viralScore - a.viralScore)
+    .sort((a, b) => b.viral_score - a.viral_score)
     .slice(0, 6)
 )
 

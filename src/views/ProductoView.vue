@@ -95,6 +95,7 @@
               target="_blank"
               rel="noopener noreferrer sponsored"
               class="btn btn-primary btn-lg cta-main animate-glow"
+              @click="registrarClic"
             >
               🛒 Comprar en {{ producto.tienda }}
             </a>
@@ -105,18 +106,34 @@
 
           <!-- Features rápidas -->
           <div class="producto__features">
-            <div class="feature">
-              <span class="feature__icon">✅</span>
-              <span>Envío rápido con Prime</span>
-            </div>
-            <div class="feature">
-              <span class="feature__icon">🔒</span>
-              <span>Compra segura en Amazon</span>
-            </div>
-            <div class="feature">
-              <span class="feature__icon">↩️</span>
-              <span>Devolución en 30 días</span>
-            </div>
+            <template v-if="producto.tienda === 'AliExpress'">
+              <div class="feature">
+                <span class="feature__icon">🚚</span>
+                <span>Envío a España disponible</span>
+              </div>
+              <div class="feature">
+                <span class="feature__icon">🔒</span>
+                <span>Compra segura en AliExpress</span>
+              </div>
+              <div class="feature">
+                <span class="feature__icon">↩️</span>
+                <span>Protección al comprador</span>
+              </div>
+            </template>
+            <template v-else>
+              <div class="feature">
+                <span class="feature__icon">✅</span>
+                <span>Envío rápido con Prime</span>
+              </div>
+              <div class="feature">
+                <span class="feature__icon">🔒</span>
+                <span>Compra segura en Amazon</span>
+              </div>
+              <div class="feature">
+                <span class="feature__icon">↩️</span>
+                <span>Devolución en 30 días</span>
+              </div>
+            </template>
             <div class="feature">
               <span class="feature__icon">⭐</span>
               <span>Miles de valoraciones verificadas</span>
@@ -167,6 +184,7 @@
           target="_blank"
           rel="noopener noreferrer sponsored"
           class="btn btn-primary"
+          @click="registrarClic"
         >
           Comprar →
         </a>
@@ -188,9 +206,10 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useProductosStore } from '@/stores/productos'
+import { supabase } from '@/supabase'
 import ProductCard from '@/components/ProductCard.vue'
 
 const route = useRoute()
@@ -204,8 +223,6 @@ const categoria = computed(() =>
 
 const imagenActiva = ref(null)
 
-// Inicializa imagen cuando cambia el producto
-import { watch } from 'vue'
 watch(producto, (p) => {
   if (p) imagenActiva.value = p.imagenes[0] || p.imagen
 }, { immediate: true })
@@ -237,6 +254,14 @@ function badgeLabel(badge) {
 function buscarTag(tag) {
   store.setBusqueda(tag)
   router.push('/catalogo')
+}
+
+async function registrarClic() {
+  if (!producto.value) return
+  await supabase.from('clicks').insert({
+    producto_id: producto.value.id,
+    tienda:      producto.value.tienda || 'Amazon'
+  })
 }
 </script>
 
